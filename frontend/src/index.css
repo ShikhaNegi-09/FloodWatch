@@ -1,0 +1,1697 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   1. Global theme
+========================================= */
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e2e8f0;
+  background: #06101d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --fw-bg: #06101d;
+  --fw-text: #e2e8f0;
+  --fw-muted: #94a3b8;
+  --fw-blue: #3979d6;
+  --fw-orange: #d99032;
+  --fw-green: #16a34a;
+  --fw-red: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--fw-text);
+  background:
+    radial-gradient(circle at 10% 15%, rgba(14, 165, 233, 0.25), transparent 28%),
+    radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.22), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.16), transparent 35%),
+    var(--fw-bg);
+}
+
+select,
+select option {
+  background-color: #0f1b2d;
+  color: #e2e8f0;
+}
+
+/* =========================================
+   2. Main page
+========================================= */
+
+.performance-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 40px;
+  color: var(--fw-text);
+  min-width: 0;
+}
+
+.performance-page .performance-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.performance-eyebrow {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.performance-title-group {
+  max-width: 780px;
+}
+
+.performance-title-group h1 {
+  margin: 10px 0;
+  color: #f1f5f9;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.performance-title-group > p {
+  margin: 0;
+  color: #b7c5d6;
+  line-height: 1.7;
+}
+
+.performance-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 30px;
+  color: #cbd5e1;
+  background: rgba(15, 35, 57, 0.7);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.header-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+/* =========================================
+   3. Evaluation settings
+========================================= */
+
+.performance-page .evaluation-period {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 35, 57, 0.95),
+    rgba(7, 22, 40, 0.95)
+  );
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.evaluation-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.evaluation-panel-heading h2 {
+  margin: 7px 0;
+  color: #f1f5f9;
+  font-size: 1.25rem;
+}
+
+.evaluation-panel-heading p {
+  margin: 0;
+}
+
+.performance-muted {
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.evaluation-badge {
+  padding: 8px 12px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 9px;
+  color: #bfdbfe;
+  background: rgba(37, 99, 235, 0.12);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.date-filter-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.date-filter-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.date-filter-controls input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  outline: none;
+  color: #e2e8f0;
+  background: #10243a;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.date-filter-controls input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+.evaluate-button {
+  min-height: 46px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #3979d6);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.evaluate-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.3);
+}
+
+.evaluate-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.evaluation-panel-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.evaluation-panel-footer strong {
+  color: #cbd5e1;
+}
+
+/* =========================================
+   4. Sections and headings
+========================================= */
+
+.performance-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #b7c5d6;
+  line-height: 1.7;
+}
+
+/* =========================================
+   5. Grid layouts and cards
+========================================= */
+
+.performance-summary,
+.performance-chart-grid,
+.finding-grid,
+.definition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.performance-chart-grid,
+.definition-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.performance-page .summary-card,
+.performance-page .performance-panel,
+.performance-page .finding-card,
+.performance-page .definition-card,
+.performance-page .performance-message {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e0e4e8;
+  border-radius: 14px;
+  color: #1f2937;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-label {
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.summary-card > strong {
+  color: #172033;
+  font-size: 1.9rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-detail {
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   6. Absolute error charts
+========================================= */
+
+.performance-panel h2 {
+  margin: 0 0 8px;
+  color: #1f2937;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.metric-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.metric-unit {
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: #64748b;
+  background: #f1f5f9;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.performance-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.performance-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.rf-dot {
+  background: var(--fw-blue);
+}
+
+.baseline-dot {
+  background: var(--fw-orange);
+}
+
+.chart-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.chart-group h3 {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.bar-label,
+.bar-value {
+  color: #475569;
+  font-size: 0.8rem;
+}
+
+.bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9eef5;
+}
+
+.bar-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 8px;
+  transition: width 250ms ease;
+}
+
+.rf-bar {
+  background: var(--fw-blue);
+}
+
+.baseline-bar {
+  background: var(--fw-orange);
+}
+
+.chart-footnote {
+  margin: 20px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* =========================================
+   7. Relative performance chart
+========================================= */
+
+.relative-legend,
+.growth-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin: 20px 0;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+.relative-legend span,
+.growth-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.relative-legend i,
+.growth-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.relative-positive-key {
+  background: var(--fw-green);
+}
+
+.relative-negative-key {
+  background: var(--fw-red);
+}
+
+.relative-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  margin-top: 25px;
+}
+
+.relative-row {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr) 90px;
+  align-items: center;
+  gap: 14px;
+}
+
+.relative-row-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #334155;
+  font-size: 0.84rem;
+}
+
+.relative-row-label span {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.diverging-track {
+  position: relative;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #eef2f7;
+}
+
+.diverging-zero {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #64748b;
+}
+
+.diverging-bar {
+  position: absolute;
+  top: 2px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.diverging-positive {
+  background: var(--fw-green);
+}
+
+.diverging-negative {
+  background: var(--fw-red);
+}
+
+.relative-value {
+  text-align: right;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.relative-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+  padding-left: 109px;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.improvement-positive {
+  color: #15803d;
+  font-weight: 750;
+}
+
+.improvement-negative {
+  color: #dc2626;
+  font-weight: 750;
+}
+
+.improvement-neutral {
+  color: #64748b;
+  font-weight: 650;
+}
+
+/* =========================================
+   8. Error growth chart
+========================================= */
+
+.growth-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.growth-group h3 {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.growth-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 85px;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.growth-label {
+  color: #475569;
+  font-size: 0.78rem;
+}
+
+.growth-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9eef5;
+}
+
+.growth-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 8px;
+}
+
+.growth-rf-mae {
+  background: #3979d6;
+}
+
+.growth-base-mae {
+  background: #d99032;
+}
+
+.growth-rf-rmse {
+  background: #0f766e;
+}
+
+.growth-base-rmse {
+  background: #8b5cf6;
+}
+
+.growth-value {
+  color: #475569;
+  text-align: right;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   9. Findings
+========================================= */
+
+.finding-card h3,
+.definition-card h3 {
+  margin-top: 0;
+  color: #1f2937;
+  font-size: 1.05rem;
+}
+
+.finding-horizon {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #3979d6;
+  font-size: 0.73rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.finding-card h3 {
+  margin-bottom: 17px;
+}
+
+.winner-indicator {
+  margin: 4px 0 12px;
+}
+
+.winner-badge {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.winner-rf {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.winner-baseline {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.winner-mixed {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.winner-neutral {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.finding-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.finding-metric > strong {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.finding-values {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #475569;
+  font-size: 0.84rem;
+}
+
+.finding-improvement {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.finding-observations {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.finding-observations strong {
+  color: #334155;
+}
+
+/* =========================================
+   10. Results table
+========================================= */
+
+.performance-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dfe5ec;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.performance-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  white-space: nowrap;
+  color: #374151;
+}
+
+.performance-table th,
+.performance-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e7eaee;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.performance-table th {
+  color: #1f2937;
+  font-weight: 650;
+  background: #f3f6fa;
+}
+
+.performance-table td {
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+.performance-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.performance-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================
+   11. Metric definitions
+========================================= */
+
+.definition-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.definition-card p {
+  margin-top: 0;
+  color: #4b5563;
+  font-size: 0.925rem;
+  line-height: 1.7;
+}
+
+.metric-direction {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 10px;
+  color: #2563a6;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+/* =========================================
+   12. Research notes
+========================================= */
+
+.research-notes {
+  padding: 22px;
+  border: 1px solid rgba(203, 213, 225, 0.35);
+  border-radius: 14px;
+  color: #e2e8f0;
+  background: rgba(7, 20, 37, 0.55);
+}
+
+.research-notes h2 {
+  margin-top: 0;
+  color: #f1f5f9;
+}
+
+.research-notes ul {
+  padding-left: 22px;
+}
+
+.research-notes li {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.research-notes li + li {
+  margin-top: 10px;
+}
+
+/* =========================================
+   13. Loading and error states
+========================================= */
+
+.performance-message {
+  color: #1f2937;
+}
+
+.performance-message h2 {
+  color: #b91c1c;
+}
+
+.performance-page [role="status"] {
+  color: #e2e8f0;
+}
+
+.performance-page [role="alert"] {
+  line-height: 1.6;
+}
+
+.evaluation-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 11px;
+  color: #bfdbfe;
+  background: rgba(30, 64, 175, 0.15);
+  font-size: 0.9rem;
+}
+
+.evaluation-spinner {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  border: 2px solid rgba(147, 197, 253, 0.3);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: performance-spin 0.8s linear infinite;
+}
+
+@keyframes performance-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.performance-error {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 9px;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.2);
+  font-size: 0.88rem;
+}
+
+/* =========================================
+   14. Responsive layout
+========================================= */
+
+@media (max-width: 900px) {
+  .performance-summary,
+  .finding-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .date-filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .evaluate-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .performance-page {
+    gap: 22px;
+  }
+
+  .performance-summary,
+  .performance-chart-grid,
+  .finding-grid,
+  .definition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .performance-page .summary-card,
+  .performance-page .performance-panel,
+  .performance-page .finding-card,
+  .performance-page .definition-card {
+    padding: 16px;
+  }
+
+  .performance-page .bar-row {
+    grid-template-columns: 80px minmax(0, 1fr) 48px;
+    gap: 7px;
+  }
+
+  .performance-page .performance-table th,
+  .performance-page .performance-table td {
+    padding: 11px 12px;
+  }
+
+  .performance-page .research-notes {
+    padding: 16px;
+  }
+
+  .performance-page .evaluation-period {
+    padding: 17px;
+  }
+
+  .evaluation-panel-heading {
+    flex-direction: column;
+  }
+
+  .date-filter-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evaluate-button {
+    grid-column: auto;
+  }
+
+  .evaluation-panel-footer {
+    flex-direction: column;
+  }
+
+  .performance-header-meta {
+    align-self: flex-start;
+  }
+
+  .relative-row {
+    grid-template-columns: 65px minmax(0, 1fr) 70px;
+    gap: 8px;
+  }
+
+  .relative-axis {
+    padding-left: 73px;
+    font-size: 0.64rem;
+  }
+
+  .growth-row {
+    grid-template-columns: 82px minmax(0, 1fr) 65px;
+    gap: 7px;
+  }
+
+  .growth-label,
+  .growth-value {
+    font-size: 0.7rem;
+  }
+
+  .finding-values {
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================
+   15. Reduced motion accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .performance-page .bar-fill,
+  .performance-page .evaluate-button {
+    transition: none;
+  }
+
+  .performance-page .evaluation-spinner {
+    animation: none;
+  }
+}
+
+
+
+/* =========================================
+   FLOODWATCH — PERFORMANCE PAGE CSS FIX
+========================================= */
+
+/* Page layout */
+.performance-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  color: #e2e8f0;
+}
+
+.performance-page *,
+.performance-page *::before,
+.performance-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.performance-page .performance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.performance-page .performance-title-group {
+  min-width: 0;
+  max-width: 780px;
+}
+
+.performance-page .performance-title-group h1 {
+  margin: 10px 0;
+  color: #f8fafc;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.2;
+}
+
+.performance-page .performance-title-group p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+/* Section headings */
+.performance-page .section-heading h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.performance-page .section-heading p {
+  margin: 5px 0 0;
+  color: #b7c5d6;
+  line-height: 1.7;
+}
+
+/* Grid layouts */
+.performance-page .performance-summary,
+.performance-page .finding-grid,
+.performance-page .definition-grid,
+.performance-page .performance-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.performance-page .performance-chart-grid,
+.performance-page .definition-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Cards and panels */
+.performance-page .summary-card,
+.performance-page .performance-panel,
+.performance-page .finding-card,
+.performance-page .definition-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #dce4ee;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.performance-page .summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.performance-page .summary-label,
+.performance-page .summary-detail {
+  color: #64748b;
+}
+
+.performance-page .summary-card > strong {
+  color: #172033;
+  font-size: 1.9rem;
+  line-height: 1.3;
+}
+
+/* Evaluation settings */
+.performance-page .evaluation-period {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #10243a, #071628);
+}
+
+.performance-page .evaluation-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.performance-page .evaluation-panel-heading h2 {
+  margin: 8px 0;
+  color: #f8fafc;
+}
+
+.performance-page .evaluation-panel-heading p {
+  margin: 0;
+}
+
+.performance-page .date-filter-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.performance-page .date-filter-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #cbd5e1;
+}
+
+.performance-page .date-filter-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  color: #f8fafc;
+  background: #10243a;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.performance-page .date-filter-controls input:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.performance-page .evaluate-button {
+  min-height: 46px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 9px;
+  color: #ffffff;
+  background: #2563eb;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.performance-page .evaluate-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.performance-page .evaluate-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Chart panels */
+.performance-page .performance-panel {
+  overflow: hidden;
+}
+
+.performance-page .metric-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.performance-page .metric-panel-heading h2 {
+  margin: 0 0 8px;
+  color: #1f2937;
+}
+
+.performance-page .performance-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0;
+  color: #475569;
+}
+
+.performance-page .performance-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.performance-page .chart-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.performance-page .bar-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr) 65px;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.performance-page .bar-track {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9eef5;
+}
+
+.performance-page .bar-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 8px;
+}
+
+.performance-page .bar-label,
+.performance-page .bar-value {
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+.performance-page .bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Findings */
+.performance-page .finding-card h3,
+.performance-page .definition-card h3 {
+  color: #1f2937;
+}
+
+.performance-page .finding-card p,
+.performance-page .definition-card p {
+  color: #475569;
+  line-height: 1.7;
+}
+
+.performance-page .finding-values {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #475569;
+}
+
+.performance-page .finding-observations {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  color: #64748b;
+}
+
+/* Results table */
+.performance-page .performance-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dfe5ec;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.performance-page .performance-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  white-space: nowrap;
+  color: #374151;
+}
+
+.performance-page .performance-table th,
+.performance-page .performance-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e7eaee;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.performance-page .performance-table th {
+  color: #1f2937;
+  background: #f3f6fa;
+}
+
+.performance-page .performance-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Research notes */
+.performance-page .research-notes {
+  padding: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 14px;
+  color: #e2e8f0;
+  background: rgba(7, 20, 37, 0.65);
+}
+
+.performance-page .research-notes h2 {
+  color: #f8fafc;
+}
+
+.performance-page .research-notes li {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+/* Loading and error states */
+.performance-page .performance-message {
+  padding: 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.performance-page .performance-error {
+  padding: 12px 14px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 9px;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.2);
+}
+
+.performance-page .evaluation-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 10px;
+  color: #bfdbfe;
+  background: rgba(30, 64, 175, 0.15);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .performance-page .performance-summary,
+  .performance-page .finding-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .performance-page .date-filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .performance-page .evaluate-button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .performance-page {
+    padding: 18px 14px 32px;
+    gap: 22px;
+  }
+
+  .performance-page .performance-summary,
+  .performance-page .performance-chart-grid,
+  .performance-page .finding-grid,
+  .performance-page .definition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .performance-page .summary-card,
+  .performance-page .performance-panel,
+  .performance-page .finding-card,
+  .performance-page .definition-card {
+    padding: 16px;
+  }
+
+  .performance-page .date-filter-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .performance-page .evaluate-button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .performance-page .bar-row {
+    grid-template-columns: 90px minmax(0, 1fr) 52px;
+    gap: 7px;
+  }
+
+  .performance-page .performance-table th,
+  .performance-page .performance-table td {
+    padding: 11px 12px;
+  }
+
+  .performance-page .evaluation-panel-heading {
+    flex-direction: column;
+  }
+
+  .performance-page .evaluation-panel-footer {
+    flex-direction: column;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .performance-page *,
+  .performance-page *::before,
+  .performance-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   PERFORMANCE PAGE — RESPONSIVE FIX
+========================================= */
+
+/* Prevent content from overflowing beside the sidebar */
+.performance-page {
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 2.5vw, 32px);
+}
+
+.performance-page > * {
+  min-width: 0;
+}
+
+/* Allow grids to shrink without squeezing their contents */
+.performance-page .performance-summary,
+.performance-page .finding-grid,
+.performance-page .performance-chart-grid,
+.performance-page .definition-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+.performance-page .summary-card,
+.performance-page .finding-card,
+.performance-page .definition-card,
+.performance-page .performance-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet and narrower desktop */
+@media (max-width: 1100px) {
+  .performance-page .performance-summary,
+  .performance-page .finding-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .performance-page .performance-chart-grid,
+  .performance-page .definition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .performance-page .date-filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .performance-page .evaluate-button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Narrow content area */
+@media (max-width: 760px) {
+  .performance-page {
+    gap: 22px;
+    padding-inline: 14px;
+  }
+
+  .performance-page .performance-summary,
+  .performance-page .finding-grid,
+  .performance-page .performance-chart-grid,
+  .performance-page .definition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .performance-page .date-filter-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .performance-page .evaluate-button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .performance-page .evaluation-panel-heading {
+    flex-direction: column;
+  }
+
+  .performance-page .performance-header-meta {
+    align-self: flex-start;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .performance-page {
+    padding-inline: 10px;
+  }
+
+  .performance-page .evaluation-period,
+  .performance-page .research-notes {
+    padding: 16px;
+  }
+
+  .performance-page .summary-card,
+  .performance-page .performance-panel,
+  .performance-page .finding-card,
+  .performance-page .definition-card {
+    padding: 16px;
+  }
+
+  .performance-page .bar-row {
+    grid-template-columns: 85px minmax(0, 1fr) 48px;
+    gap: 6px;
+  }
+
+  .performance-page .bar-label,
+  .performance-page .bar-value {
+    font-size: 0.72rem;
+  }
+
+  .performance-page .performance-table {
+    min-width: 850px;
+  }
+}
+
+
+
+/* =========================================
+   FIX: WHITE CARDS — DARK FLOODWATCH THEME
+========================================= */
+
+.performance-page .summary-card,
+.performance-page .performance-panel,
+.performance-page .finding-card,
+.performance-page .definition-card {
+  background: linear-gradient(145deg, #122b43, #0c2034) !important;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Card headings */
+.performance-page .performance-panel h2,
+.performance-page .finding-card h3,
+.performance-page .definition-card h3 {
+  color: #f1f5f9 !important;
+}
+
+/* Card text */
+.performance-page .summary-label,
+.performance-page .summary-detail,
+.performance-page .finding-card p,
+.performance-page .definition-card p,
+.performance-page .finding-values,
+.performance-page .finding-observations {
+  color: #bdcbdc !important;
+}
+
+/* Summary numbers */
+.performance-page .summary-card > strong {
+  color: #ffffff !important;
+}
+
+/* Metric labels */
+.performance-page .finding-metric strong,
+.performance-page .finding-metric span {
+  color: #cbd5e1 !important;
+}
+
+/* Separators */
+.performance-page .finding-metric,
+.performance-page .finding-observations,
+.performance-page .chart-footnote {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* Chart labels and values */
+.performance-page .chart-group h3,
+.performance-page .bar-label,
+.performance-page .bar-value,
+.performance-page .performance-legend {
+  color: #cbd5e1 !important;
+}
+
+/* Chart backgrounds */
+.performance-page .bar-track {
+  background: #263d55;
+}
+
+/* Metric unit badges */
+.performance-page .metric-unit {
+  color: #bfdbfe;
+  background: #1e3a5a;
+}
+
+/* Table stays dark */
+.performance-page .performance-table-wrap {
+  background: #10243a;
+  border-color: #29435e;
+}
+
+.performance-page .performance-table {
+  background: #10243a;
+  color: #e2e8f0;
+}
+
+.performance-page .performance-table th {
+  color: #f1f5f9;
+  background: #193650;
+}
+
+.performance-page .performance-table td {
+  color: #cbd5e1;
+  border-color: #29435e;
+}
+
+.performance-page .performance-table tbody tr:hover {
+  background: #1a3853;
+}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Editors and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Build files
+dist/
+build/
+
+# IntelliJ IDEA
+.idea/
+
+# Python virtual environments
+.backend_venv/
